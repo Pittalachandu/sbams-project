@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS sbams;
+USE sbams;
+
+CREATE TABLE admin1 (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) NOT NULL,
+password VARCHAR(50) NOT NULL
+);
+
+INSERT INTO admin1 (username,password) VALUES ('admin','admin123');
+
+CREATE TABLE rooms (
+id INT AUTO_INCREMENT PRIMARY KEY,
+room_id VARCHAR(50) NOT NULL,
+room_number VARCHAR(50) NOT NULL,
+floor_number VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE energy_logs (
+id INT AUTO_INCREMENT PRIMARY KEY,
+room_id VARCHAR(50) NOT NULL,
+units DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE maintenance_requests (
+id INT AUTO_INCREMENT PRIMARY KEY,
+room_id VARCHAR(50) NOT NULL,
+issue_description TEXT NOT NULL,
+status VARCHAR(50) DEFAULT 'Pending'
+);
+
+CREATE TABLE security_logs (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) NOT NULL,
+login_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
